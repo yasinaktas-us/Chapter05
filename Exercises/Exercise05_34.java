@@ -8,11 +8,11 @@ public class Exercise05_34 {
         Scanner input = new Scanner(System.in);
 
         int countDraw = 0;
-        int countUser = 1;
-        int countComputer = 1;
+        int countUser = 0;
+        int countComputer = 0;
 
-
-        while (countUser!=2*countComputer||countComputer!=2*countUser) {
+        boolean isContinue=true;
+        while (isContinue) {
             Random random = new Random();
             int computer = random.nextInt(2);
             System.out.println("Enter your choose: \n" +
@@ -43,7 +43,6 @@ public class Exercise05_34 {
             if (computer == 0) {
                 if (choose == 0) {
                     System.out.println("too. It is a draw.");
-                    countDraw++;
                 } else if (choose == 1) {
                     System.out.println("You won.");
                     countUser++;
@@ -57,7 +56,6 @@ public class Exercise05_34 {
                     countComputer++;
                 } else if (choose == 1) {
                     System.out.println("too. It is a draw.");
-                    countDraw++;
                 } else {
                     System.out.println("You win.");
                     countUser++;
@@ -71,9 +69,12 @@ public class Exercise05_34 {
                     countComputer++;
                 } else {
                     System.out.println("too. It is a draw.");
-                    countDraw++;
                 }
             }
+            if((countUser!=0 && countComputer!=0)&&
+                    ((countUser>=2*countComputer)||
+                    (countComputer>=2*countUser)))
+                isContinue=false;
         }
         System.out.println("You:" +countUser);
         System.out.println("Computer :" +countComputer);

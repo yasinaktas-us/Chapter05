@@ -13,17 +13,16 @@ public class Exercise05_28 {
         int day = input.nextInt();
         String dayName="";
         String monthName="";
-        int monthDay;
+        int monthDay=0;
         boolean isLeapYear=false;
         if((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
             isLeapYear=true;
         for (int month = 1; month <=12 ; month++) {
-            if(month==1)
-                monthDay=day;
+
             //for other months
-            if(month==3||month==5||month==7||month==8||month==10||month==12)
+            if(month==1 || month==3||month==5||month==7||month==8||month==10||month==12)
                 monthDay=31;
-            else
+            else if(month==4||month==6||month==9||month==11)
                 monthDay=30;
 
             //for February
@@ -31,7 +30,7 @@ public class Exercise05_28 {
                 monthDay=29;
             else if (month==2&&isLeapYear==false)
                 monthDay=28;
-            day=monthDay%7;
+
 
         switch (day){
             case 1: dayName="Monday";break;
@@ -56,8 +55,9 @@ public class Exercise05_28 {
             case 11: monthName="November";break;
             case 12: monthName="December";break;
         }
-        System.out.println(monthName+" 1, "+year+" is "+dayName);
 
+            day = day + (monthDay % 7);
+            day = day % 7;
         }
 
     }
